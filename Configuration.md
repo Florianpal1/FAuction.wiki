@@ -30,11 +30,11 @@ Description : Sets the time between each check of expired auctions <br/>
 ## limitations
 Values: map(string : integer) <br/>
 Default: <br/>
-- default: 5 <br/>
+  default: 5 <br/>
 Description : Sets the auction number per grade <br/>
 
 ## price
 Values: map(string : double) <br/>
 Default:  <br/>
-- COBBLESTONE: 0.5 <br/>
+  COBBLESTONE: 0.5 <br/>
 Description : Set a minimum price per item  <br/>
