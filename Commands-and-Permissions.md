@@ -1,7 +1,5 @@
 ## Commands and Permissions
 
-### Common
-
 | Command | Permission  | Description |
 | :------: | :------: | :------: |
 | /ah or /ah list | fauction.list | Opens the display of the auctions list. |
