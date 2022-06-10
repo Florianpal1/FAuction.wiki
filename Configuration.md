@@ -1,7 +1,7 @@
 # Config.yml
 
 ## orderBy
-Values : ASC (From the oldest to the newest) or DESC (From the most recent to the oldest)
+Values : ASC (From the oldest to the newest) or DESC (From the most recent to the oldest) <br/>
 Default: ASC
 Description : Use to set the order in which auctions appear. 
 
