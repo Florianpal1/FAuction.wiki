@@ -1,5 +1,5 @@
 # Config.yml
-`
+
 lang: "en" <br/>;
 orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent <br/>;
 onBuy: <br/>;
@@ -13,7 +13,7 @@ limitations: # Number of auction per rank <br/>;
   default: 5 <br/>;
 min-price: # Min price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it <br/>;
   COBBLESTONE: 0.5 <br/>;
-`
+
 
 ## orderBy
 Values : ASC (From the oldest to the newest) or DESC (From the most recent to the oldest) <br/>
