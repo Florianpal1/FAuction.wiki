@@ -2,19 +2,19 @@
 
 
 
-lang: "en" 
-orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent 
-onBuy: 
+    lang: "en" 
+    orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent 
+    onBuy: 
     sendCommand: # Command sends if item is buying 
         use: false 
     command: "" <br/>
-expiration: <br/>
-    time: 3600 #In seconds 
-    checkEvery: 72000 #In ticks 
-limitations: # Number of auction per rank
-    default: 5 
-min-price: # Min price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it 
-    COBBLESTONE: 0.5 
+    expiration: <br/>
+        time: 3600 #In seconds 
+        checkEvery: 72000 #In ticks 
+    limitations: # Number of auction per rank
+        default: 5 
+    min-price: # Min price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it 
+        COBBLESTONE: 0.5 
 
 
 ## orderBy
