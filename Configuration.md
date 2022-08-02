@@ -1,5 +1,5 @@
 # Config.yml
-`lang: "en" /n
+`lang: "en" \n
 orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent
 onBuy:
   sendCommand: # Command sends if item is buying
