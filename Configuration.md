@@ -16,6 +16,10 @@
     min-price: # Min price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it 
         COBBLESTONE: 0.5 
 
+## lang
+Values : en or fr
+Default : en
+Description : Define language of lang file
 
 ## orderBy
 Values : ASC (From the oldest to the newest) or DESC (From the most recent to the oldest) <br/>
