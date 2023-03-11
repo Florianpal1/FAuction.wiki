@@ -7,8 +7,8 @@
     onBuy: 
     sendCommand: # Command sends if item is buying 
         use: false 
-    command: "" <br/>
-    expiration: <br/>
+    command: "" 
+    expiration: 
         time: 3600 #In seconds 
         checkEvery: 72000 #In ticks 
     limitations: # Number of auction per rank
