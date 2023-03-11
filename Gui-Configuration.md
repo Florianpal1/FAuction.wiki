@@ -19,3 +19,16 @@
         material: GRAY_STAINED_GLASS_PANE
         title: "-"
         description: {}
+Possible value:
+utility: 
+  - barrier : have no effect
+  - auction : contains an auction
+  - expire : access to expired items
+  - close : Close the gui
+  - previous : previous page
+  - next : next page
+
+material : view minecraft material page : is used to define the representation item
+title: title
+description: lore
+replacement: is used only by next and previous utility
