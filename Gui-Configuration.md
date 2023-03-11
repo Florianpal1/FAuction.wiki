@@ -1,5 +1,3 @@
-# Auction.yml
-
 ## Base
     gui:
       size: 54
@@ -22,8 +20,9 @@
 Possible value:
 utility: 
   - barrier : have no effect
-  - auction : contains an auction
-  - expire : access to expired items
+  - auction (Auction.yml) or expire (Expire.yml) : contains an auction
+  - expire (Only Auction.yml) : access to expired items
+  - auctionGui (Only Expire.yml) : access to auctions list
   - close : Close the gui
   - previous : previous page
   - next : next page
