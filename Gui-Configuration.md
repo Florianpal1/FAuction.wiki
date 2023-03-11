@@ -2,7 +2,7 @@
 
 ## Base
     gui:
-      size: 54
+      size: 54 # Position is 0 to 53
       name: "Auction house {Page}/{TotalPage}"
       title: "&eItem : &6{ItemName}"
       description:
