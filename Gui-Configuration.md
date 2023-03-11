@@ -12,7 +12,7 @@
 
 ## Generic Block
 
-    '0':
+    '0': ### Is the position in the gui
         utility: barrier
         material: GRAY_STAINED_GLASS_PANE
         title: "-"
