@@ -53,3 +53,9 @@ Description : Sets the auction number per grade <br/>
 Values: map(string : double) <br/>
 Default: COBBLESTONE: 0.5 <br/>
 Description : Set a minimum price per item  <br/>
+
+# Database.yml
+    database:
+      url: "jdbc:mysql://localhost:3306/test"
+      user: "root"
+      password: ""
