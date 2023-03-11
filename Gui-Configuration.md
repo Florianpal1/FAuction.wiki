@@ -29,6 +29,9 @@ utility:
   - next : next page
 
 material : view minecraft material page : is used to define the representation item
+
 title: title
+
 description: lore
+
 replacement: is used only by next and previous utility
