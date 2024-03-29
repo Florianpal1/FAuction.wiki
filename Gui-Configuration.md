@@ -28,6 +28,7 @@ utility:
   - close : Close the gui
   - previous : previous page
   - next : next page
+  - player : it's used to swith between GlobalView for auction and PLayerView
 
 material : view minecraft material page : is used to define the representation item
 
