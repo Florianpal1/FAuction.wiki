@@ -37,3 +37,5 @@ title: title
 description: lore
 
 replacement: is used only by next and previous utility
+   - next : replacement is used if we have no more page
+   - previous : replacement is used if we have no previous page
