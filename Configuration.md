@@ -62,10 +62,15 @@ Values: map(string : integer) <br/>
 Default: default: 5 <br/>
 Description : Sets the auction number per grade <br/>
 
-## price
+## min-price:
 Values: map(string : double) <br/>
 Default: COBBLESTONE: 0.5 <br/>
 Description : Set a minimum price per item  <br/>
+
+## max-price:
+Values: map(string : double) <br/>
+Default: COBBLESTONE: 0.5 <br/>
+Description : Set a maximum price per item  <br/>
 
 # Database.yml
     database:
