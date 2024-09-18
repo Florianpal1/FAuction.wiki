@@ -13,8 +13,17 @@
         checkEvery: 72000 #In ticks 
     limitations: # Number of auction per rank
         default: 5 
-    min-price: # Min price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it 
-        COBBLESTONE: 0.5 
+    min-price-default:
+        enable: false
+        value: 0
+    max-price-default:
+        enable: false
+        value: 100000000
+    min-price: # Min price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it
+        COBBLESTONE: 0.5
+    max-price: # Man price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it
+        COBBLESTONE: 5
+    item-blacklist: []
 
 ## lang
 Values : en or fr
