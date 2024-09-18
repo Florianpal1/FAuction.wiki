@@ -69,6 +69,7 @@ Description : Set a minimum price per item  <br/>
 
 # Database.yml
     database:
+      type: SQLite
       url: "jdbc:mysql://localhost:3306/test"
       user: "root"
       password: ""
