@@ -3,6 +3,7 @@
 ## Base
     gui:
       size: 54 # Position are 0 to 53
+      type: CHEST # type of gui do you want
       name: "Auction house {Page}/{TotalPage}"
       title: "&eItem : &6{ItemName}"
       description:
