@@ -20,6 +20,16 @@
         material: GRAY_STAINED_GLASS_PANE
         title: "-"
         description: {}
+
+## PLAYER_HEAD Block
+
+    '1': ### Is the position in the gui
+        utility: barrier
+        material: PLAYER_HEAD
+        title: "-"
+        texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0MzlkMmUzMDZiMjI1NTE2YWE5YTZkMDA3YTdlNzVlZGQyZDUwMTVkMTEzYjQyZjQ0YmU2MmE1MTdlNTc0ZiJ9fX0="
+        description: {}
+
 Possible value:
 utility: 
   - barrier : have no effect
