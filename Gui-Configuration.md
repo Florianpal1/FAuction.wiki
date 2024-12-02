@@ -32,10 +32,9 @@ utility:
   - player : it's used to swith between GlobalView for auction and PLayerView
 
 material : view minecraft material page : is used to define the representation item
-
 title: title
-
 description: lore
+
 
 replacement: is used only by next and previous utility
    - next : replacement is used if we have no more page
