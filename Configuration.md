@@ -86,8 +86,17 @@ Default: COBBLESTONE: 0.5 <br/>
 Description : Set a maximum price per item  <br/>
 
 # Database.yml
+
+## For SQLite
     database:
       type: SQLite
       url: "jdbc:sqlite:database.db"
+      user: "root"
+      password: ""
+
+## For Mysql
+    database:
+      type: MySQL
+      url: "jdbc:mysql://localhost:3306/test"
       user: "root"
       password: ""
