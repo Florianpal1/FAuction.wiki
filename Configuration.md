@@ -60,6 +60,16 @@ Values: tick <br/>
 Default: 72000 <br/>
 Description : Sets the time between each check of expired auctions <br/>
 
+## cacheUpdate
+Values: tick <br/>
+Default: 72000 <br/>
+Description : Sets the time between each update of cache <br/>
+
+## limitations-use-meta-luckperms
+Values: boolean <br/>
+Default: false <br/>
+Description : Define if you want to use LuckPerms meta <br/>
+
 ## limitations
 Values: map(string : integer) <br/>
 Default: default: 5 <br/>
