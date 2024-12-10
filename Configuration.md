@@ -5,12 +5,15 @@
     lang: "en" 
     orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent 
     onBuy: 
-    sendCommand: # Command sends if item is buying 
-        use: false 
-    command: "" 
+        sendCommand: # Command sends if item is buying 
+            use: false 
+            command: "" 
     expiration: 
         time: 3600 #In seconds 
         checkEvery: 72000 #In ticks 
+    cacheUpdate: 72000 #In ticks 72000 ticks == 1 Hour
+    
+    limitations-use-meta-luckperms: false
     limitations: # Number of auction per rank
         default: 5 
     min-price-default:
