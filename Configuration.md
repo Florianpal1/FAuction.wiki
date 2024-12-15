@@ -70,6 +70,8 @@ Values: boolean <br/>
 Default: false <br/>
 Description : Define if you want to use LuckPerms meta <br/>
 
+Information : the meta is named "maxAuctions" and it's a integer
+
 ## limitations
 Values: map(string : integer) <br/>
 Default: default: 5 <br/>
