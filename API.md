@@ -20,7 +20,7 @@ FAuction fauction = FAuction.getApi();
 Lisd<Auction> = fauction.getAuctionCommandManager().getAuctions(playerUUID);
 ```
 
-In Cache:
+In Cache (Recommended):
 ```
 FAuction fauction = FAuction.getApi();
 Lisd<Auction> = fauction.getAuctionCommandManager().getCache().get(playerUUID);
@@ -34,7 +34,7 @@ FAuction fauction = FAuction.getApi();
 Lisd<Auction> = fauction.getExpireCommandManager().getExpires(playerUUID);
 ```
 
-In Cache:
+In Cache (Recommended):
 ```
 FAuction fauction = FAuction.getApi();
 Lisd<Auction> = fauction.getExpireCommandManager().getCache().get(playerUUID);
