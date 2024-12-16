@@ -2,10 +2,60 @@ Repository : https://github.com/Florianpal1/FAuction/packages/2339230
 
 # Instance
 
-use function :
+Warning: all requests made outside the cache are not asynchronous and cause a high lag.
+
+## Get instance :
 
 ```
 FAuction.getApi();
+```
+
+# Function:
+
+## Get Auction of a player :
+
+In BDD :
+```
+FAuction fauction = FAuction.getApi();
+Lisd<Auction> = fauction.getAuctionCommandManager().getAuctions(playerUUID);
+```
+
+In Cache:
+```
+FAuction fauction = FAuction.getApi();
+Lisd<Auction> = fauction.getAuctionCommandManager().getCache().get(playerUUID);
+```
+
+## Get Expire of a player :
+
+In BDD :
+```
+FAuction fauction = FAuction.getApi();
+Lisd<Auction> = fauction.getExpireCommandManager().getExpires(playerUUID);
+```
+
+In Cache:
+```
+FAuction fauction = FAuction.getApi();
+Lisd<Auction> = fauction.getExpireCommandManager().getCache().get(playerUUID);
+```
+
+# Gui:
+
+## Create Gui :
+
+```
+FAuction fauction = FAuction.getApi();
+Lisd<Auction> = fauction.getAuctionCommandManager().getAuctions();
+
+AuctionsGui gui = new AuctionsGui(
+    fauction, // FAuction instance
+    player, // Player will open gui
+    auctions, // Auction list
+    1, // Page number
+    category // Category Filter
+);
+gui.initializeItems();
 ```
 
 # Event :
