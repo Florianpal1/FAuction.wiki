@@ -29,9 +29,9 @@
     item-blacklist: []
 
 ## lang
-Values : en or fr
-Default : en
-Description : Define language of lang file
+Values : en or fr <br/>
+Default : en <br/>
+Description : Define language of lang file <br/>
 
 ## orderBy
 Values : ASC (From the oldest to the newest) or DESC (From the most recent to the oldest) <br/>
