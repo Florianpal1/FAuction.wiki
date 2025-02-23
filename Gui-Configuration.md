@@ -1,4 +1,4 @@
-# Auctions.yml and Expire.yml
+# General
 
 ## Base
     gui:
@@ -54,3 +54,10 @@ customModelData: to set au customModelData for item
 replacement: is used only by next and previous utility
    - next : replacement is used if we have no more page
    - previous : replacement is used if we have no previous page
+
+# Menu specification
+
+```
+id: "main"
+```
+id is a configuration need to be add in menu configuration
