@@ -39,6 +39,26 @@
     item-blacklist: []
 ```
 
+## defaultGui
+Values : AUCTION, EXPIRE, HISTORIC, PLAYER, MENU:id <br/>
+Default : AUCTION <br/>
+Description : Define default gui <br/>
+
+## feature-flipping
+Values : item-expiration, cache-update <br/>
+Default : true <br/>
+Description : feature flipping <br/>
+
+## decimalFormat
+Values : String <br/>
+Default : 0.00 <br/>
+Description : Define default format for price <br/>
+
+## message-send
+Values : String <br/>
+Default : true <br/>
+Description : Enable or Disable message send <br/>
+
 ## lang
 Values : en or fr <br/>
 Default : en <br/>
