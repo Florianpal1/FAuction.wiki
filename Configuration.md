@@ -39,6 +39,11 @@
     item-blacklist: []
 ```
 
+## lang
+Values : en or fr <br/>
+Default : en <br/>
+Description : Define language of lang file <br/>
+
 ## defaultGui
 Values : AUCTION, EXPIRE, HISTORIC, PLAYER, MENU:id <br/>
 Default : AUCTION <br/>
@@ -58,11 +63,6 @@ Description : Define default format for price <br/>
 Values : String <br/>
 Default : true <br/>
 Description : Enable or Disable message send <br/>
-
-## lang
-Values : en or fr <br/>
-Default : en <br/>
-Description : Define language of lang file <br/>
 
 ## orderBy
 Values : ASC (From the oldest to the newest) or DESC (From the most recent to the oldest) <br/>
