@@ -1,8 +1,18 @@
 # Config.yml
 
-
-
+```
     lang: "en" 
+    defaultGui: AUCTION # The default gui open with /ah command
+
+    feature-flipping:
+       item-expiration: true
+       cache-update: true
+
+    decimalFormat: "0.00"
+
+    message-send:
+       AUCTION_OPEN: true
+    
     orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent 
     onBuy: 
         sendCommand: # Command sends if item is buying 
@@ -27,6 +37,7 @@
     max-price: # Man price per item. Ex : 1 CobbleStone at 0.5. Set {} to disable it
         COBBLESTONE: 5
     item-blacklist: []
+```
 
 ## lang
 Values : en or fr <br/>
