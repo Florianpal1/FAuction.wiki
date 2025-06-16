@@ -40,6 +40,7 @@ utility:
   - previous : previous page
   - next : next page
   - player : it's used to swith between GlobalView for auction and PLayerView
+  - command : to send a command
 
 material : view minecraft material page : is used to define the representation item
 
@@ -54,6 +55,8 @@ customModelData: to set au customModelData for item
 replacement: is used only by next and previous utility
    - next : replacement is used if we have no more page
    - previous : replacement is used if we have no previous page
+
+value: only use for command action to define the command
 
 # Menu specification
 
