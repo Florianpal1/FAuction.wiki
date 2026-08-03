@@ -1,94 +1,134 @@
-Repository : https://github.com/Florianpal1/FAuction/packages/2339230
+Repository: https://github.com/Florianpal1/FAuction
+
+Maven dependency (GitHub Packages):
+
+```xml
+<repository>
+    <id>github</id>
+    <url>https://maven.pkg.github.com/florianpal1/fauction</url>
+</repository>
+```
+
+```xml
+<dependency>
+    <groupId>fr.florianpal</groupId>
+    <artifactId>fauction</artifactId>
+    <version>2.0.0</version>
+    <scope>provided</scope>
+</dependency>
+```
 
 # Instance
 
-Warning: all requests made outside the cache are not asynchronous and cause a high lag.
-
-## Get instance :
-
-```
-FAuction.getApi();
-```
-
-# Function:
-
-## Get Auction of a player :
-
-In BDD :
-```
+```java
 FAuction fauction = FAuction.getApi();
-Lisd<Auction> = fauction.getAuctionCommandManager().getAuctions(playerUUID);
 ```
 
-In Cache (Recommended):
-```
+Add `depend: [FAuction]` (or `softdepend`) to your `plugin.yml` so it loads before your plugin.
+
+> Direct queries against the database (methods without `getCache()`) are **not** asynchronous by themselves — call them from an async task if you're not already on one, to avoid blocking the main thread.
+
+# Reading data
+
+## Auctions
+
+```java
 FAuction fauction = FAuction.getApi();
-Lisd<Auction> = fauction.getAuctionCommandManager().getCache().get(playerUUID);
+
+// From the database
+List<Auction> auctions = fauction.getAuctionCommandManager().getAuctions(playerUUID);
+
+// From the in-memory cache (recommended, refreshed every `cacheUpdate` ticks)
+List<Auction> cached = fauction.getAuctionCommandManager().getCache().get(playerUUID);
 ```
 
-## Get Expire of a player :
+## Expired items
 
-In BDD :
-```
+```java
 FAuction fauction = FAuction.getApi();
-Lisd<Auction> = fauction.getExpireCommandManager().getExpires(playerUUID);
+
+List<Auction> expires = fauction.getExpireCommandManager().getExpires(playerUUID);
+
+List<Auction> cached = fauction.getExpireCommandManager().getCache().get(playerUUID);
 ```
 
-In Cache (Recommended):
-```
+## History
+
+```java
 FAuction fauction = FAuction.getApi();
-Lisd<Auction> = fauction.getExpireCommandManager().getCache().get(playerUUID);
+
+List<Historic> historics = fauction.getHistoricCommandManager().getHistorics(playerUUID);
+
+List<Historic> cached = fauction.getHistoricCommandManager().getCache().get(playerUUID);
 ```
 
-# Gui:
+`Auction` exposes `getId()`, `getPlayerUUID()`, `getPlayerName()`, `getPrice()`, `getItemStack()`, `getDate()`. `Historic` extends `Auction` and adds `getPlayerBuyerUUID()`, `getPlayerBuyerName()`, `getBuyDate()`.
 
-## Create Gui :
+# Opening a GUI
 
-```
+```java
 FAuction fauction = FAuction.getApi();
-Lisd<Auction> = fauction.getAuctionCommandManager().getAuctions();
+List<Auction> auctions = fauction.getAuctionCommandManager().getAuctions();
 
 AuctionsGui gui = new AuctionsGui(
-    fauction, // FAuction instance
-    player, // Player will open gui
-    auctions, // Auction list
-    1, // Page number
-    category // Category Filter
+    fauction,   // FAuction instance
+    player,     // Player the gui opens for
+    auctions,   // Auction list to display
+    1,          // Page number
+    category,   // fr.florianpal.fauction.objects.Category filter, or null
+    sort        // fr.florianpal.fauction.objects.Sort, or null for the config default
 );
-gui.initializeItems();
+gui.initialize();
 ```
 
-# Event :
+`ExpireGui`, `HistoricGui` and `PlayerViewGui` follow the same constructor shape.
 
-## AuctionAddEvent :
-Description : Call if player add auction with command /ah sell
-Object :
-- Player : owner of the new auction
-- ItemStack : item add 
-- Price : item price
+# Events
 
-## AuctionBuyEvent:
-Description : Call if player buy auction in gui
-Object :
-- Player : player buy this auction
-- Auction : auction purchased
+Listen with the standard Bukkit event system (`@EventHandler`). All events live in `fr.florianpal.fauction.events`.
 
-## AuctionCancelEvent:
-Description : Call if player remove auction in gui
-Object :
-- Player : player remove the auction
-- Auction : auction removed
-- CancelReason : if removed by PLAYER or MODERATOR
+## AuctionAddEvent
+Fired when a player lists an item with `/ah sell`.
+- `getPlayer()` — the seller.
+- `getItemStack()` — the item listed.
+- `getPrice()` — the listing price.
 
-## ExpireAddEvent:
-Description : Call if auction expires
-Object :
-- PlayerUUID : the player uuid owner of the auction
-- Auction : auction expired
+## AuctionBuyEvent
+Fired when a player purchases a listing from the GUI.
+- `getPlayer()` — the buyer.
+- `getAuction()` — the purchased `Auction`.
 
-## ExpireRemoveEvent:
-Description : Call if player remove auction expired in gui
-Object :
-- Player : player remove the auction
-- Auction : auction removed
+## AuctionCancelEvent
+Fired when an auction is removed from the GUI before selling.
+- `getPlayer()` — the player who triggered the cancellation.
+- `getAuction()` — the cancelled `Auction`.
+- `getCancelReason()` — `CancelReason.PLAYER` (owner cancelled their own listing) or `CancelReason.MODERATOR` (cancelled via `fauction.mod.cancel`).
 
+## ExpireAddEvent
+Fired when an active auction expires and moves to the expired-items inbox.
+- `getPlayerUUID()` — owner of the auction.
+- `getAuction()` — the expired `Auction`.
+
+## ExpireRemoveEvent
+Fired when a player collects an expired item from the GUI.
+- `getPlayer()` — the player collecting it.
+- `getAuction()` — the removed `Auction`.
+
+## CacheReloadEvent
+Fired whenever the auction cache is refreshed (on the `cacheUpdate` schedule, or after a mutation).
+- `getCache()` — `Map<UUID, List<Auction>>`, the refreshed cache.
+- `getCacheType()` — `CacheType.AUCTION` or `CacheType.EXPIRE` depending on which cache was refreshed.
+
+## CacheHistoricReloadEvent
+Fired whenever the history cache is refreshed.
+- `getCache()` — `Map<UUID, List<Historic>>`, the refreshed cache.
+
+### Example listener
+
+```java
+@EventHandler
+public void onAuctionBuy(AuctionBuyEvent event) {
+    Player buyer = event.getPlayer();
+    getLogger().info(buyer.getName() + " purchased an item from the auction house!");
+}
+```
