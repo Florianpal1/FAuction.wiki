@@ -74,6 +74,8 @@ Values: `en`, `fr`, `ru`, `zhcn` (or any custom `lang_<code>.yml` you add) <br/>
 Default: `en` <br/>
 Description: language file to use. <br/>
 
+Language files are versioned and updated automatically, like the other configuration files — no action required. On the first start after an update, keys that are still used are moved to their new location and any text you edited is kept, missing keys are added, and a `lang_<code>.yml.bak` copy is left next to the file before it is rewritten for the first time. A custom, unshipped language (e.g. `lang_de.yml`) is never touched this way; keys you have not translated simply fall back to the English text. <br/>
+
 ## currencyUse
 Values: `VAULT`, `EXPERIENCE`, `LEVEL` <br/>
 Default: `VAULT` <br/>

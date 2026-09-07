@@ -1,6 +1,6 @@
 # Welcome to the FAuction wiki!
 
-FAuction is a fully GUI-driven auction house plugin for Minecraft Paper servers (Java 21, API 1.13+). Every interaction happens through configurable chest menus behind a single `/ah` (or `/hdv`) command.
+FAuction is a fully GUI-driven auction house plugin for Minecraft Paper servers (Java 21, Paper 1.16.5+). Every interaction happens through configurable chest menus behind a single `/ah` (or `/hdv`) command. Commands run on [Cloud](https://cloud.incendo.org) 2.x.
 
 ## Pages
 
