@@ -1,15 +1,16 @@
 # Welcome to the FAuction wiki!
 
-FAuction is a fully GUI-driven auction house plugin for Minecraft Paper servers (Java 21, Paper 1.16.5+). Every interaction happens through configurable chest menus behind a single `/ah` (or `/hdv`) command. Commands run on [Cloud](https://cloud.incendo.org) 2.x.
+FAuction is a fully GUI-driven auction house plugin for Minecraft Paper servers (Java 21, Paper 1.16.5+), officially supporting [Folia](https://papermc.io/software/folia) since 2.2.0. Every interaction happens through configurable chest menus behind a single `/ah` (or `/hdv`) command. Commands run on [Cloud](https://cloud.incendo.org) 2.x.
 
-## Folia support (in progress)
+## Folia support
 
-FAuction runs today on regular Paper (and Spigot forks). Folia support is being worked on incrementally:
+As of 2.2.0, FAuction declares `folia-supported: true` and runs on Folia in addition to Paper and its other forks:
 
-- Commands already run on a Folia-aware coordinator ([Cloud](https://cloud.incendo.org)).
-- All scheduling — one-off async/sync chains as well as the recurring tasks (auction expiration, cache refresh, pending currency delivery, anti-spam cleanup) — now goes through [FoliaLib](https://github.com/TechnicallyCoded/FoliaLib) instead of the plain Bukkit scheduler, which Folia does not support.
+- Commands already ran on a Folia-aware coordinator ([Cloud](https://cloud.incendo.org)).
+- Every scheduled operation — one-off async/sync chains as well as the recurring tasks (auction expiration, cache refresh, pending currency delivery, anti-spam cleanup) — goes through [FoliaLib](https://github.com/TechnicallyCoded/FoliaLib) instead of the plain Bukkit scheduler, which Folia does not support.
+- The previous, unmaintained `TaskChain` dependency has been fully removed.
 
-The plugin does **not** yet declare official Folia support (`folia-supported: true` in `plugin.yml`) and has not been validated on a live Folia server — treat it as Paper-only until a release notes otherwise.
+No configuration change is needed; behavior on regular Paper servers is unchanged.
 
 ## Pages
 
