@@ -9,6 +9,15 @@ currencyUse: VAULT # VAULT, EXPERIENCE, LEVEL
 
 defaultGui: AUCTION # The default gui open with /ah command
 
+commands: # Names and aliases of the commands. First value = main name. A change needs a full restart
+  root: ["ah", "hdv"]
+  list: ["list"]
+  search: ["search"]
+  sell: ["sell"]
+  expire: ["expire"]
+  help: ["help"]
+  admin: ["admin"]
+
 feature-flipping:
   item-expiration: true
   cache-update: true
@@ -16,6 +25,9 @@ feature-flipping:
   duplication-hashcode-control: false
 
 decimalFormat: "0.00"
+
+update-checker:
+  enabled: true # Check GitHub at startup and on reload for a new release and warn the console
 
 orderBy: "ASC" # ASC or DESC / ASC : More recent to older / DESC : Older to more recent || Deprecated for auctions, use sort.yml
 dateFormat: "dd/MM/yyyy ':' HH:mm"
@@ -85,6 +97,37 @@ Description: how players pay for and receive money from auctions — through a V
 Values: `AUCTION`, `EXPIRE`, `HISTORIC`, `PLAYER`, `MENU:<id>` <br/>
 Default: `AUCTION` <br/>
 Description: the GUI opened by `/ah`. `MENU:<id>` opens the custom menu whose `id` field (in `gui/menus/*.yml`) matches `<id>` — e.g. `MENU:main` opens `gui/menus/main.yml`. <br/>
+
+## commands
+Values: map(command : list of names) <br/>
+Default: see block above <br/>
+Description: *(since 2.3.0)* the names players type for each command. Keys: `root` (the top-level command, `/ah`), `list`, `search`, `sell`, `expire`, `help` and `admin`. Keys left out keep their default names. <br/>
+
+Example: French names, with the English ones kept as aliases:
+```yaml
+commands:
+  root: ["hdv", "ah"]
+  sell: ["vendre", "sell"]
+  expire: ["expires", "expire"]
+```
+
+Rules:
+- The **first** name of each list is the main one: it is shown in `/ah help` and in the error messages. The others are aliases.
+- **Permissions don't change**: renaming `sell` keeps `fauction.sell`, so your LuckPerms setup keeps working.
+- A name must be a single word, without any of `| < > [ ] { } : / \ $ " '`. Names are trimmed and lowercased; a name repeated in the same list counts once.
+- An invalid name is ignored, with a console warning. If a list has no usable name left, that command falls back to its default names.
+- If two subcommands share a name (e.g. `sell: ["list"]`), the **whole** `commands` section falls back to the defaults and the console says which ones collided.
+- A mistake never stops the plugin from starting.
+- **A change needs a full server restart**: Bukkit only accepts commands registered at startup. `/ah admin reload` detects the change and warns you (in the console and in game, message `commands_restart_required`) instead of applying it.
+- The subcommands under `admin` (`reload`, `purge …`, `migrate`, …) cannot be renamed; only the `admin` word in front of them can.
+
+## update-checker.enabled
+Values: `true` or `false` <br/>
+Default: `true` <br/>
+Description: *(since 2.3.0)* at startup (after 30 seconds) and on every `/ah admin reload`, check GitHub for a newer FAuction release and log a warning in the console, with a link to the release page. <br/>
+- Nothing is downloaded or installed. The check runs asynchronously (on Paper and Folia) and never slows the server down.
+- A server without internet access shows no warning.
+- Only official releases are announced. Development builds never check.
 
 ## feature-flipping
 Values: booleans <br/>

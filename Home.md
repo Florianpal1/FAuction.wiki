@@ -2,6 +2,13 @@
 
 FAuction is a fully GUI-driven auction house plugin for Minecraft Paper servers (Java 21, Paper 1.16.5+), officially supporting [Folia](https://papermc.io/software/folia) since 2.2.0. Every interaction happens through configurable chest menus behind a single `/ah` (or `/hdv`) command. Commands run on [Cloud](https://cloud.incendo.org) 2.x.
 
+## What's new in 2.3.0
+
+- **Configurable command names**: the root command (`/ah`, `/hdv`) and every player subcommand can be renamed or given aliases from the new `commands:` section of `config.yml`. Permissions are unchanged. See [Configuration → commands](Configuration#commands).
+- **Update notifications**: at startup and on `/ah admin reload`, FAuction checks GitHub for a newer release and warns the console. Nothing is downloaded. Turn it off with `update-checker.enabled: false`. See [Configuration → update-checker](Configuration#update-checkerenabled).
+
+To update, replace the jar and restart. `config.yml` and the language files are migrated automatically: new keys are added and your values are kept.
+
 ## Folia support
 
 As of 2.2.0, FAuction declares `folia-supported: true` and runs on Folia in addition to Paper and its other forks:

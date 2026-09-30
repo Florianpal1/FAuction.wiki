@@ -1,5 +1,9 @@
 All commands are registered under the `/ah` alias (`/hdv` also works).
 
+> **Since 2.3.0 the names are configurable.** The root command and the `list`, `search`, `sell`, `expire`, `help` and `admin` subcommands can be renamed or given aliases in the [`commands:` section of `config.yml`](Configuration#commands). This page uses the default names. The subcommands under `admin` (`reload`, `purge`, …) keep their fixed names.
+>
+> **Permissions never depend on the name**: renaming `sell` to `vendre` still checks `fauction.sell`.
+
 ## Player commands
 
 | Command                 | Permission        | Description |
