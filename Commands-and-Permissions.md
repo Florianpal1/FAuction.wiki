@@ -36,6 +36,11 @@ Cancelling another player's auction is done in-GUI (shift right-click on the lis
 | `/ah admin transfertToBukkit`   | `fauction.admin.transfertBddToPaper`  | Migrates stored items back to Bukkit's item serialization format. |
 | `/ah admin migrate <version>`   | `fauction.admin.migrate`              | Runs the data migration routine for a given plugin version. Only the versions the plugin knows are accepted (tab-completed); anything else is refused instead of silently reporting success. |
 
+| `/ah admin import list`         | `fauction.admin.import`               | Lists the import modules, the data they import and whether they can run. Console allowed. |
+| `/ah admin import run <id> [options]` | `fauction.admin.import`         | Imports the data of another auction house plugin. Without `--dry-run`, confirm with `/ah admin import run <id> confirm` within 30 s. Console allowed. See [Importing Data](Importing-Data). |
+| `/ah admin import status`       | `fauction.admin.import`               | Progress of the running import, or the summary of the last one. Console allowed. |
+| `/ah admin import cancel`       | `fauction.admin.import`               | Stops the running import after the batch in progress. Console allowed. |
+
 > Both `transfertToPaper` and `transfertToBukkit` are gated by the same `fauction.admin.transfertBddToPaper` permission node — there is no separate `transfertBddToBukkit` node. These commands rewrite how items are stored in the database; only use them if you know why you need to (e.g. moving between a Paper-only and a Bukkit/Spigot-compatible fork).
 
 ## Permission tree
@@ -49,7 +54,7 @@ Cancelling another player's auction is done in-GUI (shift right-click on the lis
 | `fauction.search`                    | Search auctions by material          | `op`    | |
 | `fauction.bypass.spam`               | Ignore the anti-spam protection      | `op`    | |
 | `fauction.mod.cancel`                | Cancel another player's auction      | `op`    | |
-| `fauction.admin`                     | Parent — grants every admin permission | `op` | `fauction.admin.reload`, `fauction.admin.purge.all`, `fauction.admin.purge.auction`, `fauction.admin.purge.expire`, `fauction.admin.purge.hictoric`, `fauction.admin.transfertBddToPaper`, `fauction.admin.migrate` |
+| `fauction.admin`                     | Parent — grants every admin permission | `op` | `fauction.admin.reload`, `fauction.admin.purge.all`, `fauction.admin.purge.auction`, `fauction.admin.purge.expire`, `fauction.admin.purge.hictoric`, `fauction.admin.transfertBddToPaper`, `fauction.admin.migrate`, `fauction.admin.import` |
 | `fauction.admin.reload`              | Reload the configuration             | `op`    | |
 | `fauction.admin.purge.all`           | Purge every data                     | `op`    | |
 | `fauction.admin.purge.auction`       | Purge active auctions                | `op`    | |
@@ -57,5 +62,6 @@ Cancelling another player's auction is done in-GUI (shift right-click on the lis
 | `fauction.admin.purge.hictoric`      | Purge transaction history            | `op`    | |
 | `fauction.admin.transfertBddToPaper` | Migrate the DB serialization format  | `op`    | |
 | `fauction.admin.migrate`             | Run a version migration              | `op`    | |
+| `fauction.admin.import`              | Import the data of another auction house plugin | `op` | |
 
 All permissions default to `op`; grant them explicitly through your permissions plugin (LuckPerms, etc.) for non-op players.

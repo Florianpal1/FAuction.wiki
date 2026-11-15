@@ -13,7 +13,7 @@ Maven dependency (GitHub Packages):
 <dependency>
     <groupId>fr.florianpal</groupId>
     <artifactId>fauction</artifactId>
-    <version>2.1.0</version>
+    <version>2.4.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -63,6 +63,10 @@ List<Historic> cached = fauction.getHistoricCommandManager().getCache().get(play
 ```
 
 `Auction` exposes `getId()`, `getPlayerUUID()`, `getPlayerName()`, `getPrice()`, `getItemStack()`, `getDate()`. `Historic` extends `Auction` and adds `getPlayerBuyerUUID()`, `getPlayerBuyerName()`, `getBuyDate()`.
+
+# Import modules
+
+To let FAuction import the data of another auction house plugin, implement `DataImporter` and register it in the `ImporterRegistry` (Bukkit `ServicesManager`, or `FAuction.getApi().getImporterRegistry()`). The package `fr.florianpal.fauction.api.importer` is the stable, versioned part of the API. Full guide with a complete example: [Importer API](Importer-API).
 
 # Opening a GUI
 
@@ -122,6 +126,16 @@ Fired whenever the auction cache is refreshed (on the `cacheUpdate` schedule, or
 ## CacheHistoricReloadEvent
 Fired whenever the history cache is refreshed.
 - `getCache()` — `Map<UUID, List<Historic>>`, the refreshed cache.
+
+## ImportStartEvent
+Package `fr.florianpal.fauction.api.importer.event`. Fired when an import (`/ah admin import run`) is about to start. Cancellable: nothing is read then.
+- `getImporterId()` — the module.
+- `getTypes()` — the data types to import.
+- `isDryRun()` — whether nothing will be written.
+
+## ImportFinishEvent
+Package `fr.florianpal.fauction.api.importer.event`. Fired when an import finished, whatever its outcome, usually asynchronously (from the import thread). No `AuctionAddEvent`/`ExpireAddEvent` is fired for the imported rows.
+- `getReport()` — the `ImportReport`: status, counters per type, refused rows with their reason, path of the detailed report.
 
 ### Example listener
 

@@ -2,6 +2,11 @@
 
 FAuction is a fully GUI-driven auction house plugin for Minecraft Paper servers (Java 21, Paper 1.16.5+), officially supporting [Folia](https://papermc.io/software/folia) since 2.2.0. Every interaction happens through configurable chest menus behind a single `/ah` (or `/hdv`) command. Commands run on [Cloud](https://cloud.incendo.org) 2.x.
 
+## What's new in 2.4.0
+
+- **Import from other auction house plugins**: `/ah admin import` brings the sales, the items waiting to be collected, the history and the money owed of another plugin into FAuction — validated, in transactional batches, and safe to run again without duplicating anything. Modules for [Auction-House (ElaineQheart)](Importing-Data#auction-house-elaineqheart--auctionhouse-elaine) and [NexusAuctionHouse](Importing-Data#nexusauctionhouse--nexusauctionhouse) are included. Requires MySQL, MariaDB or PostgreSQL. See [Importing Data](Importing-Data).
+- **Importer API**: other plugins can provide their own import modules through a small, versioned API. See [Importer API](Importer-API).
+
 ## What's new in 2.3.0
 
 - **Configurable command names**: the root command (`/ah`, `/hdv`) and every player subcommand can be renamed or given aliases from the new `commands:` section of `config.yml`. Permissions are unchanged. See [Configuration → commands](Configuration#commands).
@@ -26,6 +31,8 @@ No configuration change is needed; behavior on regular Paper servers is unchange
 - **[GUI Configuration](Gui-Configuration)** — how to edit the chest-menu layout files (`gui/*.yml`).
 - **[Placeholder](Placeholder)** — PlaceholderAPI expansion (`%fauction_...%`).
 - **[API](API)** — developer API: static instance, managers and custom Bukkit events.
+- **[Importing Data](Importing-Data)** — import the data of another auction house plugin (administrators).
+- **[Importer API](Importer-API)** — write an import module for another plugin (developers).
 
 ## Quick links
 

@@ -79,6 +79,14 @@ max-price: # Max price per item. Ex: 1 Cobblestone at 5. Set {} to disable
   COBBLESTONE: 5
 
 item-blacklist: []
+
+import: # /ah admin import, see the Importing Data page
+  batch-size: 500 # Rows written per transaction
+  progress-interval-seconds: 10 # Delay between two progress lines in the console, 0 to disable
+  currency-map: # Currency of the source plugin -> VAULT, EXPERIENCE or LEVEL
+    Vault: VAULT
+    Experience: EXPERIENCE
+    Level: LEVEL
 ```
 
 ## lang
@@ -231,6 +239,24 @@ Values: list of materials <br/>
 Default: `[]` <br/>
 Description: materials that cannot be listed on the auction house. <br/>
 
+## import
+The settings of `/ah admin import`, which brings the data of another auction house plugin into FAuction. See [Importing Data](Importing-Data).
+
+### import.batch-size
+Values: integer, 1 or more <br/>
+Default: `500` <br/>
+Description: number of rows written per database transaction. Each batch is written with its journal entries in one transaction: after a crash, the next run resumes after the last complete batch. The import holds one connection of the pool while a batch is written. <br/>
+
+### import.progress-interval-seconds
+Values: integer, seconds <br/>
+Default: `10` <br/>
+Description: delay between two progress lines in the console during an import. `0` disables them. <br/>
+
+### import.currency-map
+Values: map(source currency : `VAULT` / `EXPERIENCE` / `LEVEL`) <br/>
+Default: `Vault: VAULT`, `Experience: EXPERIENCE`, `Level: LEVEL` <br/>
+Description: converts the currency names of the source plugin (case insensitive) into the currencies of FAuction, for the money owed to players and for the sales of plugins with several currencies. A currency that is not listed here, or listed with an unknown target, is **refused** and reported, never converted at random. <br/>
+
 ---
 
 # database.yml
@@ -258,6 +284,8 @@ database:
 ```
 
 `maximumPoolSize` sets the HikariCP connection pool size.
+
+> **Importing the data of another plugin** (`/ah admin import`) requires one of these shared SQL databases: it is refused in SQLite mode, where the auctions are rewritten from memory when the server stops. See [Importing Data](Importing-Data#requirements).
 
 ---
 
